@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %} Contact Us {% endblock title %}
+
+{% block body %}
+<style>
+    body {
+      background: linear-gradient(135deg, #74ebd5, #9face6);
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .contact-card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      padding: 30px;
+      max-width: 700px;
+      margin: 60px auto;
+    }
+    .contact-card h2 {
+      font-weight: 700;
+      color: #333;
+    }
+    .icon-box {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #9face6;
+      color: #fff;
+      font-size: 22px;
+      margin-right: 15px;
+    }
+    .contact-info {
+      display: flex;
+      {% comment %} align-items: center; {% endcomment %}
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="contact-card ">
+    <h2 class="text-center">Contact Us</h2>
+    <p class="text-muted">We’d love to hear from you. Reach us using the details below:</p>
+    <hr>
+    
+    <div class="contact-info">
+      <div class="icon-box">
+        <i class="bi bi-envelope-fill"></i>
+      </div>
+      <div>
+        <h6>Email</h6>
+        <p>prathampawar501@gmail.com</p>
+      </div>
+    </div>
+
+    <div class="contact-info">
+      <div class="icon-box">
+        <i class="bi bi-telephone-fill"></i>
+      </div>
+      <div>
+        <h6>Mobile</h6>
+        <p>+91 98765 43210</p>
+      </div>
+    </div>
+
+    <div class="contact-info">
+      <div class="icon-box">
+        <i class="bi bi-geo-alt-fill"></i>
+      </div>
+      <div>
+        <h6>Address</h6>
+        <p>Hanuman wadi,Chalishgaon, Jalgaon, Maharashtra,India</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+</body>
+{% endblock body %}
+
+
+{% comment %} {% extends "base.html" %} 
+
+{% block title %} Contact Page {% endblock title %} 
+
+{% block body %}
+
+<h1>this is {{page}} </h1>
+
+{% endblock body %} {% endcomment %}

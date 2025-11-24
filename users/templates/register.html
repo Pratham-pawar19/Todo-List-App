@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block title %} Register User {% endblock title %}
+
+{% block body %}
+<div class="d-flex justify-content-center align-items-center vh-100"
+     style="background: url('https://picsum.photos/1600/900') no-repeat center center/cover;">
+  <div class="card p-4 shadow-lg"
+       style="max-width: 700px; width: 100%; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); border-radius: 15px;">
+      <div class="card-body">
+        <h3 class="card-title text-center mb-4">Registration Form</h3>
+        <form method = "POST">
+            {% csrf_token %}
+            {{ register_form|crispy  }}
+            <button type="submit" class="btn btn-primary">Register User</button>
+        </form>
+        </div>
+    </div>
+</div>
+
+{% endblock body %}

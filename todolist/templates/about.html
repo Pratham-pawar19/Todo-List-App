@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+ {% load static %}
+
+{% block title %} About page {% endblock title %}
+
+{% block body %}
+
+<body class="bg-light">
+
+    <div class="container py-5">
+      <!-- Heading -->
+      <div class="text-center mb-5">
+        <h1 class="fw-bold">AboutTodo Manager</h1>
+        <p class="text-muted">Simplifying Life,One task at a time</p>
+      </div>
+  
+      <!-- Row: About + Image -->
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-4">
+          <h3 class="fw-semibold">Who We Are</h3>
+          <p class="text-muted">
+            TodoManager is a lightweight yet powerful task management app built for students.
+            Professional and teams who want to stay organized without the clutter.
+            Our mission is to help you get more done with less stress.
+          </p>
+          <h3 class="fw-semibold">Our Vision</h3>
+          <p class="text-muted">
+            We belive is simple tools that brings powerfull results.Our goal is 
+            to make Productivity accessible,enjoyable and part of your everyday routine.
+            
+          </p>
+        </div>
+  
+        <div class="col-lg-6 mb-4 text-center">
+          <img src="{% static 'image/aaru.jpg'%}"" class="img-fluid rounded-5 shadow" alt="About Us">
+        </div>
+      </div>
+  
+      <!-- Our Values -->
+      <div class="row text-center mt-5">
+        <h3 class="fw-semibold mb-4">Our Values</h3>
+  
+        <div class="col-md-4 mb-4">
+          <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+              <i class="bi bi-lightbulb-fill text-warning fs-1 mb-3"></i>
+              <h5 class="fw-bold">Innovation</h5>
+              <p class="text-muted">We embrace creativity and innovative ideas to solve challenges effectively.</p>
+            </div>
+          </div>
+        </div>
+  
+        <div class="col-md-4 mb-4">
+          <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+              <i class="bi bi-people-fill text-primary fs-1 mb-3"></i>
+              <h5 class="fw-bold">Teamwork</h5>
+              <p class="text-muted">We believe in collaboration and working together to achieve success.</p>
+            </div>
+          </div>
+        </div>
+  
+        <div class="col-md-4 mb-4">
+          <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+              <i class="bi bi-heart-fill text-danger fs-1 mb-3"></i>
+              <h5 class="fw-bold">Integrity</h5>
+              <p class="text-muted">We are committed to honesty, transparency, and building trust with our clients.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+  </body>
+
+{% endblock body %}

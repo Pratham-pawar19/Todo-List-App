@@ -1,0 +1,7 @@
+{
+    "python.analysis.aiCodeActions": {
+
+    },
+    "python.analysis.autoFormatStrings": true,
+    "python.analysis.autoImportCompletions": true
+}

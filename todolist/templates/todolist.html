@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %} Todolist Page {% endblock title %}
+
+{% block body %}
+<style>
+  body {
+    background: url("{% static 'image/solid col.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+  }
+
+  .content-box {
+    {% comment %} background: rgba(255, 255, 255, 0.85); /* white with transparency */ {% endcomment %}
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 30px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+  }
+</style>
+
+<div class="container content-box text-white">
+  {% if messages %}
+    {% for message in messages  %}
+      <div class="alert alert-info alert-dismissible fade show" role="alert">
+        {{message}}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <form method="POST">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label">Add New Task</label>
+      <input type="text" class="form-control" name="task" placeholder="Enter Task">
+    </div>
+    <button type="submit" class="btn btn-primary">Submit Task</button>
+  </form>
+
+  <br>
+  <table class="table table-bordered">
+    <thead class="table-dark text-center">
+      <tr class="row">
+        <th class="col-1">No</th>
+        <th class="col-5">Task Name</th>
+        <th class="col-2">Status</th>
+        <th class="col-2">Edit</th>
+        <th class="col-2">Delete</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for task in all_tasks %}
+        {% if task.is_completed %}
+          <tr class="row text-center">
+            <th class="col-1">{{forloop.counter}}</th>
+            <td class="col-5 text-start">{{ task.task }}</td>
+            <td class="col-2"><a href="{% url 'pending_task' task.id %}" class="btn btn-success">Task Completed</a></td>
+            <td class="col-2"><a href="{% url 'edit_task' task.id %}" class="btn btn-info">Edit Task</a></td>
+            <td class="col-2"><a href="{% url 'delete_task' task.id %}" class="btn btn-danger">Delete Task</a></td>
+          </tr>
+        {% else %}
+          <tr class="row text-center">
+            <th class="col-1">{{forloop.counter}}</th>
+            <td class="col-5 text-start">{{ task.task }}</td>
+            <td class="col-2"><a href="{% url 'complete_task' task.id %}" class="btn btn-secondary">Task Pending</a></td>
+            <td class="col-2"><a href="{% url 'edit_task' task.id %}" class="btn btn-info">Edit Task</a></td>
+            <td class="col-2"><a href="{% url 'delete_task' task.id %}" class="btn btn-danger">Delete Task</a></td>
+          </tr>
+        {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- Pagination -->
+  <nav aria-label="Page navigation example">
+    <ul class="pagination justify-content-end">
+      {% if all_tasks.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ all_tasks.previous_page_number }}">Previous</a>
+        </li>
+      {% else %}
+        <li class="page-item disabled">
+          <span class="page-link">Previous</span>
+        </li>
+      {% endif %}
+
+      {% for num in all_tasks.paginator.page_range %}
+        <li class="page-item {% if all_tasks.number == num %}active{% endif %}">
+          <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+        </li>
+      {% endfor %}
+
+      {% if all_tasks.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ all_tasks.next_page_number }}">Next</a>
+        </li>
+      {% else %}
+        <li class="page-item disabled">
+          <span class="page-link">Next</span>
+        </li>
+      {% endif %}
+    </ul>
+  </nav>
+</div>
+{% endblock body %}
